@@ -66,11 +66,42 @@
 ```
 hanfu-portrait-retouch-skill/
 ├── SKILL.md                  # 核心规范（Agent 读取）
+├── skill.yaml                # PhotoAgent / 图生图配置（正反提示词 + 锁定项 + 执行顺序）
 ├── references/
-│   └── prompts.md            # 分档位提示词与专项指令
+│   └── prompts.md            # 分档位提示词、专项指令、样片反推提示词
+├── examples/                 # 实战案例，可直接复制调用
+│   ├── example_01_full_guxiang.md       # 全套精修 · 秋日古巷
+│   ├── example_02_face_only.md          # 只修脸
+│   ├── example_03_body_shape.md         # 只调体态比例
+│   ├── example_04_color_only.md         # 只调色
+│   └── example_05_two_person_split.md   # 双人分区只改一人
 ├── README.md
 └── LICENSE
 ```
+
+## 实战案例（examples）
+
+| 案例 | 场景 | 什么时候用 |
+| --- | --- | --- |
+| [01 全套精修](examples/example_01_full_guxiang.md) | 秋日古巷明制成片 | 一组照片从原片到成片 |
+| [02 只修脸](examples/example_02_face_only.md) | 面部精修 | 脸是唯一不满意的地方 |
+| [03 只调体态](examples/example_03_body_shape.md) | 颈线 / 头身比 / 显瘦 | 五官已好，比例想优化 |
+| [04 只调色](examples/example_04_color_only.md) | 清冷电影感 | 人已定妆，只换氛围 |
+| [05 双人分区](examples/example_05_two_person_split.md) | 只改其中一人 | 双人合影分区处理 |
+
+每个案例都含：用户原话、执行顺序、正向提示词、反向提示词、验收要点与追加微调话术。
+
+## 接入 PhotoAgent
+
+`skill.yaml` 可直接被 PhotoAgent 加载，替代手写长提示词。重绘强度参考：
+
+| 目标 | denoising_strength |
+| --- | --- |
+| 只调色 | 0.1 – 0.2 |
+| 只修脸 | 0.15 – 0.25 |
+| 全套精修 | 0.25 – 0.35 |
+
+超过 0.4 织锦纹样几乎必糊——这是本规范里最硬的一条经验值。
 
 ## 常用指令速查
 
@@ -95,6 +126,17 @@ hanfu-portrait-retouch-skill/
 ## 贡献
 
 欢迎提 Issue / PR：补充新的分项指令、场景案例、反例对照。请保持"保身份优先"这条底线不被突破。
+
+## 版本记录
+
+### v1.1.0
+- 新增 `examples/`：五个实战案例（全套 / 只修脸 / 只调体态 / 只调色 / 双人分区）
+- 新增 `skill.yaml`：PhotoAgent 可直接加载的配置，含正反提示词与锁定项
+- `references/prompts.md` 增加「样片反推提示词」与「分步执行顺序」
+- `SKILL.md` 增加反推复刻提示词、反向提示词、多轮递进原则
+
+### v1.0.0
+- 四大顶层铁律、Level 1–3 分级、校验红线、分档位提示词
 
 ## License
 
