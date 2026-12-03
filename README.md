@@ -74,7 +74,8 @@ hanfu-portrait-retouch-skill/
 │   ├── example_02_face_only.md          # 只修脸
 │   ├── example_03_body_shape.md         # 只调体态比例
 │   ├── example_04_color_only.md         # 只调色
-│   └── example_05_two_person_split.md   # 双人分区只改一人
+│   ├── example_05_two_person_split.md   # 双人分区只改一人
+│   └── example_06_backlit_indoor_exif.md # 低调室内逆光 + EXIF 方向事故
 ├── README.md
 └── LICENSE
 ```
@@ -88,6 +89,7 @@ hanfu-portrait-retouch-skill/
 | [03 只调体态](examples/example_03_body_shape.md) | 颈线 / 头身比 / 显瘦 | 五官已好，比例想优化 |
 | [04 只调色](examples/example_04_color_only.md) | 清冷电影感 | 人已定妆，只换氛围 |
 | [05 双人分区](examples/example_05_two_person_split.md) | 只改其中一人 | 双人合影分区处理 |
+| [06 低调逆光](examples/example_06_backlit_indoor_exif.md) | 室内人物压暗 / 竖拍翻转 | 暗片提亮、手机竖拍出图或横躺 |
 
 每个案例都含：用户原话、执行顺序、验收要点与追加微调话术；全套正向词与通用反向词统一引用 `references/prompts.md`，不在案例内重复贴全文。
 
@@ -128,6 +130,12 @@ hanfu-portrait-retouch-skill/
 欢迎提 Issue / PR：补充新的分项指令、场景案例、反例对照。请保持"保身份优先"这条底线不被突破。
 
 ## 版本记录
+
+### v1.3.0
+- **新增「输入预处理」章节**：EXIF 方向判读（Orientation 274）、先转正再修、方向锁定词、输出规格回写
+- **新增方向锁定项**：`references/prompts.md` 增加「保持原图方向，不得旋转翻转倒置」，竖向/横向照片必带
+- **新增 example_06**：低调室内逆光人物压暗 + 手机竖拍翻转事故的完整处理流程
+- 校验红线补充：禁止输出上下颠倒/横躺，禁止交付分辨率低于原图
 
 ### v1.2.1
 - **背景场景词清空**：正向提示词中删除古巷、石板路、银杏、雕花木门、青灰墙、秋叶等具体景物，只保留光影与色调氛围（清冷低饱和、明暗层次、暗部通透、背景柔和虚化、胶片质感）
